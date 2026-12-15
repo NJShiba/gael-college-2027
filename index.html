@@ -1311,7 +1311,7 @@ function saveState(){
 function loadState(){
   const raw=lsGet("ccState"); if(!raw) return;
   let d; try{ d=JSON.parse(raw); }catch(e){ return; } if(!d) return;
-  if(Array.isArray(d.added)) d.added.forEach(s=>{ if(s&&s.name&&!SCHOOLS.some(x=>x.name===s.name)) SCHOOLS.push(s); });
+  // Saved Discover additions are no longer restored: the list is Gael's applied schools only.
   if(Array.isArray(d.fav)) state.fav=new Set(d.fav);
   if(Array.isArray(d.hidden)) state.hidden=new Set(d.hidden);
   if(d.interest&&typeof d.interest==="object") state.interest=d.interest;
