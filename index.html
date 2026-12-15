@@ -376,11 +376,11 @@
     <div class="console-row">
       <div class="field">
         <label for="gpa">Unweighted GPA</label>
-        <input type="number" id="gpa" min="0" max="4.5" step="0.01" value="3.3" inputmode="decimal">
+        <input type="number" id="gpa" min="0" max="4.5" step="0.01" value="3.51" inputmode="decimal">
       </div>
       <div class="field">
         <label for="sat">SAT total</label>
-        <input type="number" id="sat" min="400" max="1600" step="10" value="1220" inputmode="numeric">
+        <input type="number" id="sat" min="400" max="1600" step="10" value="1260" inputmode="numeric">
       </div>
       <div class="field">
         <label for="dist">Max drive from home: <span id="distval">7 hrs</span></label>
@@ -712,7 +712,7 @@ function band(p){
 function sizeTag(n){return n>=15000?"Large":n>=4000?"Mid-size":"Small";}
 
 // ---- State ----
-const state = {gpa:3.3, sat:1220, testOpt:false, mode:"engineering", maxDrive:7, noDistLimit:false, filter:"all", decFilter:"any", favOnly:false, sort:"chance", view:"list",
+const state = {gpa:3.51, sat:1260, testOpt:false, mode:"engineering", maxDrive:7, noDistLimit:false, filter:"all", decFilter:"any", favOnly:false, sort:"chance", view:"list",
                fav:new Set(), interest:{}, hidden:new Set(), showHidden:false, query:"", compare:new Map()};
 
 const $=s=>document.querySelector(s);
@@ -1120,8 +1120,8 @@ $("#resetBtn").addEventListener("click",()=>{
 $("#hiddenToggle").addEventListener("click",()=>{ state.showHidden=!state.showHidden; render(); });
 $("#sort").addEventListener("change",e=>{state.sort=e.target.value;render();});
 $("#reset").addEventListener("click",()=>{
-  state.gpa=3.3; state.sat=1220; state.testOpt=false;
-  $("#gpa").value="3.3"; $("#sat").value="1220"; $("#topt").checked=false;
+  state.gpa=3.51; state.sat=1260; state.testOpt=false;
+  $("#gpa").value="3.51"; $("#sat").value="1260"; $("#topt").checked=false;
   render();
 });
 document.querySelectorAll("#filter button").forEach(btn=>{
@@ -1315,8 +1315,8 @@ function loadState(){
   if(Array.isArray(d.fav)) state.fav=new Set(d.fav);
   if(Array.isArray(d.hidden)) state.hidden=new Set(d.hidden);
   if(d.interest&&typeof d.interest==="object") state.interest=d.interest;
-  if(typeof d.gpa==="number") state.gpa=d.gpa;
-  if(typeof d.sat==="number") state.sat=d.sat;
+  if(typeof d.gpa==="number") state.gpa=(d.gpa===3.3?3.51:d.gpa);
+  if(typeof d.sat==="number") state.sat=(d.sat===1220?1260:d.sat);
   if(typeof d.maxDrive==="number") state.maxDrive=d.maxDrive;
   if(typeof d.noDistLimit==="boolean") state.noDistLimit=d.noDistLimit;
   if(d.mode){ state.mode = ({eng:"engineering", gen:"undecided"})[d.mode] || (MAJORS[d.mode] ? d.mode : "engineering"); }
