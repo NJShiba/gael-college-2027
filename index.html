@@ -150,6 +150,8 @@
   .timeline .tl-date{font-family:"Space Mono",monospace;font-size:12px;color:var(--target);min-width:92px;font-weight:700;}
   .timeline li.past .tl-date{color:var(--faint);}
   .timeline .tl-note{margin:8px 0 0;font-size:12px;color:var(--faint);}
+  .dl-pill.wait{background:rgba(199,137,27,.12);color:var(--target);border-color:transparent;}
+  .decexp-note{margin:6px 0 0;font-size:12px;line-height:1.45;color:var(--muted);}
   .decnote{margin:2px 0 0;font-size:12.5px;color:var(--likely);font-weight:600;}
   .progflag{display:inline-flex;align-items:center;gap:5px;width:fit-content;margin:0 0 2px;padding:4px 10px;border-radius:8px;font-family:"Space Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.02em;}
   .progflag svg{width:13px;height:13px;flex:none;}
@@ -414,7 +416,6 @@
       <button class="reset" id="reset" type="button">Reset to my stats</button>
     </div>
     <div class="tallies" id="tallies"></div>
-    <div class="timeline" id="timeline" hidden></div>
   </section>
 
   <div class="segmented viewtoggle" id="viewtoggle" role="group" aria-label="Switch between list and map">
@@ -867,6 +868,12 @@ function buildCard(s){
       +`<a class="dl-verify" href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener">Verify official dates \u203a</a>`;
   }
 
+  if(s.decision==="pending"&&s.notify){
+    const decHtml=`<div class="dl-lbl">Decision expected</div><div class="dl-row"><span class="dl-pill wait"><b>${s.notify}</b></span></div>`+(s.notifyNote?`<p class="decexp-note">${s.notifyNote}</p>`:``);
+    if(dlEl){ dlEl.innerHTML=decHtml+`<div style="height:12px"></div>`+dlEl.innerHTML; }
+    else { dlEl=document.createElement("div"); dlEl.className="deadlines"; dlEl.innerHTML=decHtml; }
+  }
+
   // interest pips
   const interest=document.createElement("div"); interest.className="interest";
   const cur=state.interest[s.name]||0;
@@ -941,13 +948,6 @@ function render(){
     const counts={likely:0,target:0,reach:0,highreach:0};
     inDist.forEach(s=>counts[band(estChance(s,state.gpa,state.sat,state.testOpt,state.mode)).key]++);
     const nAdm=SCHOOLS.filter(s=>s.decision==="accepted").length, nPend=SCHOOLS.filter(s=>s.decision==="pending").length;
-    const tl=$("#timeline");
-    if(tl){
-      const pend=SCHOOLS.filter(s=>s.decision==="pending"&&s.notifyBy).sort((a,b)=>a.notifyBy<b.notifyBy?-1:a.notifyBy>b.notifyBy?1:0);
-      const today=new Date().toISOString().slice(0,10);
-      tl.hidden=!pend.length || state.decFilter==="accepted";
-      tl.innerHTML=`<h3>Decisions expected &middot; ${pend.length} pending</h3><ol>`+pend.map(s=>`<li class="${s.notifyBy<today?"past":""}" title="${s.notifyNote||""}"><span class="tl-date">${s.notify}</span><span>${s.name}</span></li>`).join("")+`</ol><p class="tl-note">Based on each school's published timeline for an application submitted Nov 1. Hover a school for details; exact release days are announced by each school.</p>`;
-    }
     tallies.innerHTML=
       `<span class="tally" style="width:100%"><b>${nAdm}</b>&nbsp;admitted &middot; <b>${nPend}</b>&nbsp;pending</span>`+
       `<span class="tally"><span class="dot likely"></span><b>${counts.likely}</b> likely</span>`+
