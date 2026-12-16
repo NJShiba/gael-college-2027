@@ -334,6 +334,27 @@
   .cmpodds.likely{color:var(--likely);}.cmpodds.target{color:var(--target);}.cmpodds.reach{color:var(--reach);}.cmpodds.highreach{color:var(--highreach);}
   .cmplink{color:var(--accent);text-decoration:none;font-size:11px;}
 
+  /* Two-column layout: controls in their own sidebar, schools beside them */
+  @media (min-width:1000px){
+    .wrap{max-width:1440px;}
+    .layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:26px;align-items:start;}
+    .sidebar{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow-y:auto;overscroll-behavior:contain;padding:2px 6px 2px 2px;}
+    .sidebar .console{margin-bottom:14px;padding:16px;backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff;}
+    .sidebar .console-row{flex-direction:column;align-items:stretch;gap:14px;}
+    .sidebar .field input[type=number],.sidebar .field input[type=range],.sidebar .field select{width:100%;min-width:0;}
+    .sidebar .toggle{padding-bottom:0;}
+    .sidebar .reset{margin-left:0;align-self:stretch;}
+    .sidebar .tallies{flex-direction:column;align-items:flex-start;gap:6px;}
+    .sidebar .tally{margin-left:0 !important;}
+    .sidebar .toolbar{flex-direction:column;align-items:stretch;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow);margin:0;}
+    .sidebar .toolbar .segmented{display:flex;width:100%;}
+    .sidebar .toolbar .segmented button{flex:1;}
+    .sidebar .searchbox{width:100%;min-width:0;}
+    .sidebar .sortsel{flex-direction:column;align-items:stretch;gap:6px;}
+    .sidebar .sortsel select{width:100%;}
+    .sidebar .hiddenbtn{width:100%;margin-left:0 !important;}
+    .maincol .grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));}
+  }
   @media (max-width:560px){
     .wrap{padding:0 16px 70px;}
     header.masthead{padding:30px 0 18px;}
@@ -382,6 +403,8 @@
     <p class="lede">Type in your GPA and SAT and every school recalculates its admission odds. Compare them side by side, star the ones you like, and rate your own interest to build a shortlist. Applying as an engineer or not is up to you, and the switch below shows the difference either way. Use the distance slider to set how far from home you'll go, and the search at the bottom to find more schools.</p>
   </header>
 
+  <div class="layout">
+  <aside class="sidebar" aria-label="Your stats and filters">
   <section class="console" aria-label="Your stats">
     <div class="console-row">
       <div class="field">
@@ -417,11 +440,6 @@
     </div>
     <div class="tallies" id="tallies"></div>
   </section>
-
-  <div class="segmented viewtoggle" id="viewtoggle" role="group" aria-label="Switch between list and map">
-    <button data-v="list" aria-pressed="true">List</button>
-    <button data-v="map" aria-pressed="false">Map</button>
-  </div>
 
   <div class="toolbar">
     <input type="search" id="search" class="searchbox" placeholder="Find a school…" autocomplete="off" aria-label="Find a school by name">
@@ -460,6 +478,14 @@
     <button class="hiddenbtn resetbtn" id="resetBtn" type="button" style="margin-left:auto;" title="Clear this device's saved choices and start fresh">Reset to defaults</button>
   </div>
 
+  </aside>
+
+  <main class="maincol">
+  <div class="segmented viewtoggle" id="viewtoggle" role="group" aria-label="Switch between list and map">
+    <button data-v="list" aria-pressed="true">List</button>
+    <button data-v="map" aria-pressed="false">Map</button>
+  </div>
+
   <div class="grid" id="grid"></div>
 
   <section class="mapview" id="mapview" hidden aria-label="Map of schools">
@@ -478,6 +504,9 @@
     <p class="maphint">Tap a dot for details and to star it. The list below mirrors the map, tap a row to fly to that school.</p>
     <div class="mapdots" id="mapdots"></div>
   </section>
+
+  </main>
+  </div>
 
   <section class="discover" aria-label="Discover more schools">
     <h2 class="disc-title">Discover more schools</h2>
